@@ -8,3 +8,8 @@
 - If the environment forces a separate working branch, merge it into `main`
   (fast-forward when possible), push `main`, and delete the temporary branch
   once its content is on `main`.
+
+## Roadmap
+
+- Record planned refactorings and improvements in `roadmap/`, one file per
+  item, indexed in `roadmap/README.md`; delete an item once it is resolved.

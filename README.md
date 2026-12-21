@@ -72,3 +72,7 @@ described in the technical specification.
 
 
 Documentation governance and multilingual parity are defined in [`docs/README.md`](docs/README.md) and [`docs/metadata.json`](docs/metadata.json).
+
+## Roadmap
+
+Planned refactorings and improvements: [roadmap/](roadmap/README.md).
