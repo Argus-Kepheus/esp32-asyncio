@@ -26,6 +26,7 @@ This folder does not authorize a change by itself.
 | 5. [True scrolling on the TFT console](tft-console-scroll.md) | Planned for 2026-12-29, local PC; check Wokwi support first |
 | 6. [New circuit image and report update](report-refresh.md) | Planned for 2026-12-29, local PC; do last |
 | [Fill in the GitHub "About" section](github-about.md) | Planned for 2026-12-29; remind the maintainer at the start of the session and teach the steps |
+| [Evaluate a Chinese version of the documentation](chinese-documentation.md) | Low priority; review about every three months, next at the end of March 2027 |
 | [Future work for the physical hardware phase](../docs/EN/technical-specification.md#17-future-work-physical-hardware-phase-out-of-scope-here) | Out of scope of the simulation; kept in the specification |
 
 ## Working on the 2026-12-29 items
