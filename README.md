@@ -1,13 +1,23 @@
-# ESP32 Asyncio Playground
+# ESP32 MicroPython asyncio example with SSD1306 OLED and ILI9341 TFT displays
+
+**esp32-asyncio** is a complete MicroPython project for the ESP32 that shows
+cooperative multitasking with `asyncio`: LEDs, debounced push-buttons, two I2C
+OLED displays and an SPI TFT running at the same time. You can try it in the
+browser with the [Wokwi simulator](https://wokwi.com/projects/471528241540407297),
+with no hardware.
 
 ![Simulated circuit: ESP32-DevKitC V4, two SSD1306 OLEDs, an ILI9341 TFT, six blue LEDs, a green LED, two state-indicator LEDs (orange and yellow), three push-buttons and a slide switch](report/figures/circuito-wokwi.png)
 
-Personal ESP32 (MicroPython) project exploring asynchronous (`asyncio`)
-processing, originally a practical assessment for the Instrumentation,
-Electronics and Programming Logic courses. Six independently-blinking
-LEDs, a push-button driving a green LED, two activity-indicator LEDs,
-two SSD1306 OLEDs plotting live CPU/RAM graphs, and an ILI9341 TFT log
-console.
+**What it demonstrates**
+
+- Six LEDs blinking in independent `asyncio` tasks, with adjustable speed
+- Non-blocking software debounce for three push-buttons
+- Two SSD1306 OLED displays on separate I2C buses, with live CPU and RAM graphs
+- An ILI9341 TFT display over SPI, used as a colored log console
+- Pins and timings generated from JSON configuration files
+
+It is a personal project that began as a practical assessment for the
+Instrumentation, Electronics and Programming Logic courses.
 
 **Full documentation:** [English](docs/EN/README.md) · [Português](docs/PT/README.md) · [Español](docs/ES/README.md)
 

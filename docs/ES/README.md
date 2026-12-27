@@ -1,8 +1,8 @@
 <!-- doc-id: project-overview -->
 <!-- language: ES -->
-<!-- content-revision: 4 -->
+<!-- content-revision: 5 -->
 
-# esp32-asyncio
+# Proyecto ESP32 con MicroPython y asyncio: LED, OLED SSD1306 y TFT ILI9341
 
 **Idioma:** [English](../EN/README.md) | [Português](../PT/README.md) | [Español](README.md)
 

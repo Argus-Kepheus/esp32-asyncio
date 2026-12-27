@@ -32,7 +32,7 @@
         "PT": "docs/PT/README.md",
         "ES": "docs/ES/README.md"
       },
-      "content_revision": 4,
+      "content_revision": 5,
       "required_sections": [
         "hardware-requirements",
         "software-requirements",
