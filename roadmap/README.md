@@ -19,4 +19,21 @@ This folder does not authorize a change by itself.
 
 | Item | Status |
 | --- | --- |
+| 1. [Immediate LED response to the speed buttons](led-speed-response.md) | Planned for 2026-12-29, local PC |
+| 2. [Recovery after an OLED failure](oled-failure-recovery.md) | Planned for 2026-12-29, local PC |
+| 3. [Lighter OLED graph drawing](oled-graph-scroll.md) | Planned for 2026-12-29, local PC; measure first |
+| 4. [True scrolling on the TFT console](tft-console-scroll.md) | Planned for 2026-12-29, local PC; check Wokwi support first |
 | [Future work for the physical hardware phase](../docs/EN/technical-specification.md#17-future-work-physical-hardware-phase-out-of-scope-here) | Out of scope of the simulation; kept in the specification |
+
+## Working on the 2026-12-29 items
+
+- Run `git pull` first: `main` changed on 2026-12-27.
+- Do them in the order above, one commit per item, and delete each item and its
+  row in the commit that resolves it.
+- When behavior changes, update the EN, PT and ES documents and their shared
+  `content_revision` (see [`docs/README.md`](../docs/README.md)).
+- Before each push, run the checks listed in
+  [`tools/README.md`](../tools/README.md). The GitHub workflow stays manual
+  (maintainer decision, 2026-12-27).
+- The button names and OLED0 label changed on 2026-12-27 have not been run in
+  Wokwi yet. Check them there before starting item 1.
