@@ -101,8 +101,8 @@
 \newcommand{\AuthorName}{\href{\AuthorWebsite}{Sergio Cordero Calvimontes}}
 \newcommand{\WokwiURL}{https://wokwi.com/projects/471528241540407297}
 \newcommand{\GitHubURL}{https://github.com/Argus-Kepheus/esp32-asyncio}
-\newcommand{\RevisionDate}{18 de agosto de 2026}
-\newcommand{\RevisionCommit}{194daaf}
+\newcommand{\RevisionDate}{27 de dezembro de 2026}
+\newcommand{\RevisionCommit}{faf67ea}
 \newcommand{\FirmwareFile}{ESP32\_GENERIC-20260406-v1.28.0.bin}
 \newcommand{\FirmwareSHA}{cd7820d02c35d34dd403b44263129c6a511b350aea8446c229890753fe240784}
 
@@ -152,7 +152,9 @@ O Wokwi foi adotado como plataforma principal por oferecer suporte nativo ao ESP
 \subsection{Controle documental desta revisão}
 \label{sec:controle-documental}
 
-Este relatório descreve uma revisão específica e datada do projeto, identificada pelos itens abaixo -- não um estado \enquote{final}: o projeto continua sujeito a evolução, e mudanças futuras no código, no circuito ou nos testes podem tornar trechos deste texto desatualizados até a próxima revisão do relatório. \enquote{Validação}, nesta revisão, compreende a consistência verificada entre código-fonte, circuito e texto, a execução dos treze diagnósticos isolados de \texttt{tests/} e os quatro procedimentos integrados TC-08 a TC-11 no Wokwi, informadas pelo autor do projeto em 18 de agosto de 2026 (ver Seção~\ref{sec:testes}).
+Este relatório descreve uma revisão específica e datada do projeto, identificada pelos itens abaixo -- não um estado \enquote{final}: o projeto continua sujeito a evolução, e mudanças futuras no código, no circuito ou nos testes podem tornar trechos deste texto desatualizados até a próxima revisão do relatório. \enquote{Validação}, nesta revisão, compreende a consistência verificada entre código-fonte, circuito e texto, a aprovação dos doze testes automatizados de \texttt{tests/} e os resultados dos treze diagnósticos de \texttt{diagnostics/} e dos quatro procedimentos integrados TC-08 a TC-11 no Wokwi, informados pelo autor do projeto em 18 de agosto de 2026 (ver Seção~\ref{sec:testes}).
+
+Depois dessa execução no Wokwi, em 27 de dezembro de 2026, os dois botões de velocidade passaram a ser identificados pelo efeito que têm sobre o intervalo (\texttt{decrease-interval-button} e \texttt{increase-interval-button}), os identificadores dos seus resistores de \textit{pull-down}, antes trocados entre si, foram corrigidos, e a mensagem do gráfico de CPU no console passou a indicar o OLED0. GPIOs, ligações e comportamento não mudaram. Essas alterações passaram nos testes automatizados, mas ainda não foram executadas no Wokwi.
 
 \begin{center}
 \begin{tabular}{rl}
@@ -168,7 +170,7 @@ Este relatório descreve uma revisão específica e datada do projeto, identific
 
 \vspace{0.3em}
 {\justifying\footnotesize
-$^{1}$Nome de arquivo declarado no comentário de \texttt{wokwi.toml}, onde o binário é baixado manualmente e renomeado para \texttt{firmware.bin} antes do uso local -- \texttt{firmware.bin} não é versionado neste repositório (\texttt{.gitignore}), como o próprio comentário de \texttt{wokwi.toml} já indicava. \texttt{SHA-256} do binário efetivamente usado nesta revisão, calculado localmente na cópia de trabalho: \texttt{\FirmwareSHA{}} -- não conferido de forma independente contra o servidor de download do MicroPython. Qualquer reprodução futura deve conferir esse hash antes de assumir que obteve exatamente o mesmo \textit{build}.\par}
+$^{1}$Nome de arquivo declarado no comentário de \texttt{wokwi.toml}, onde o binário é baixado manualmente e renomeado para \texttt{firmware.bin} antes do uso local -- \texttt{firmware.bin} não é versionado neste repositório (\texttt{.gitignore}), como o próprio comentário de \texttt{wokwi.toml} já indicava. \texttt{SHA-256} do binário usado na revisão de 18 de agosto de 2026, calculado localmente na cópia de trabalho: \texttt{\FirmwareSHA{}} -- não conferido de forma independente contra o servidor de download do MicroPython. Qualquer reprodução futura deve conferir esse hash antes de assumir que obteve exatamente o mesmo \textit{build}.\par}
 
 \section{Requisitos e definições do projeto}
 \label{sec:requisitos}
@@ -178,7 +180,7 @@ $^{1}$Nome de arquivo declarado no comentário de \texttt{wokwi.toml}, onde o bi
 O sistema satisfaz seus requisitos funcionais por meio de treze fluxos concorrentes sob um único escalonador cooperativo (\texttt{asyncio}): seis tarefas de LED (uma por LED azul), duas tarefas de mostrador (uma por OLED), uma tarefa de status serial, uma tarefa indicadora de escalonador ocioso, e três fluxos de monitoramento de botão -- o do botão principal, aguardado diretamente por \texttt{main()}, e os dois dos botões de velocidade, despachados com \texttt{asyncio.create\_task()} (Seção~\ref{sec:estrutura-geral}). O indicador de barramento ocioso (LED laranja) não tem uma tarefa própria: é alternado de forma síncrona, por chamada de função direta, a partir de qualquer tarefa que esteja escrevendo em um dos três mostradores naquele instante (Seção~\ref{sec:idle-leds}); a TFT, pelo mesmo motivo, também não tem uma tarefa de atualização própria -- recebe escritas síncronas disparadas a partir de várias tarefas diferentes, não de um laço periódico dedicado.
 
 \begin{description}
-  \item[Seis LEDs azuis, seis tarefas independentes:] Cada um dos seis LEDs (GPIO~26, 14, 27, 25, 33 e 12) alterna seu próprio estado em uma tarefa \texttt{asyncio} própria, logicamente independente das demais: nenhuma delas chama ou espera diretamente por outra. Isso não as isola de atrasos -- sob um único escalonador cooperativo, uma escrita síncrona longa em qualquer mostrador (Seção~\ref{sec:tft-console}) ainda atrasa a retomada de todas as demais tarefas, LEDs piscantes inclusive, até que essa escrita retorne (Seção~\ref{sec:limites-cooperativos}). Todos compartilham um mesmo intervalo, ajustável em tempo real por dois botões dedicados (GPIO~34 diminui, GPIO~35 aumenta) que escalam o intervalo de todos os seis simultaneamente pelo mesmo fator. Na teoria, isso mantém os seis sincronizados entre si; na prática, essa sincronia é apenas nominal. Por serem tarefas independentes, cada uma mede sua própria pausa a partir do instante em que retoma a execução, e não a partir de um relógio absoluto compartilhado -- pequenos atrasos causados por outras tarefas (sobretudo as escritas bloqueantes nos mostradores) se acumulam de forma diferente em cada LED a cada ciclo. Após alguns minutos de operação contínua, torna-se perceptível a dessincronização visual entre os seis, independentemente do intervalo configurado no momento. Essa dessincronização não é um defeito de implementação, e sim uma limitação inerente ao escalonamento cooperativo: nada garante que tarefas nominalmente idênticas permaneçam em fase entre si indefinidamente.
+  \item[Seis LEDs azuis, seis tarefas independentes:] Cada um dos seis LEDs (GPIO~26, 14, 27, 25, 33 e 12) alterna seu próprio estado em uma tarefa \texttt{asyncio} própria, logicamente independente das demais: nenhuma delas chama ou espera diretamente por outra. Isso não as isola de atrasos -- sob um único escalonador cooperativo, uma escrita síncrona longa em qualquer mostrador (Seção~\ref{sec:tft-console}) ainda atrasa a retomada de todas as demais tarefas, LEDs piscantes inclusive, até que essa escrita retorne (Seção~\ref{sec:limites-cooperativos}). Todos compartilham um mesmo intervalo, ajustável em tempo real por dois botões dedicados (GPIO~34 diminui o intervalo, GPIO~35 aumenta) que escalam o intervalo de todos os seis simultaneamente pelo mesmo fator. Na teoria, isso mantém os seis sincronizados entre si; na prática, essa sincronia é apenas nominal. Por serem tarefas independentes, cada uma mede sua própria pausa a partir do instante em que retoma a execução, e não a partir de um relógio absoluto compartilhado -- pequenos atrasos causados por outras tarefas (sobretudo as escritas bloqueantes nos mostradores) se acumulam de forma diferente em cada LED a cada ciclo. Após alguns minutos de operação contínua, torna-se perceptível a dessincronização visual entre os seis, independentemente do intervalo configurado no momento. Essa dessincronização não é um defeito de implementação, e sim uma limitação inerente ao escalonamento cooperativo: nada garante que tarefas nominalmente idênticas permaneçam em fase entre si indefinidamente.
 
   \item[Botão e LED verde:] Lê o botão conectado ao GPIO~17, com antirrepique por software, e reflete o estado estável no LED verde (GPIO~4): \textbf{solto} desliga o LED, \textbf{pressionado} liga o LED. Cada transição é registrada no console da tela TFT, em verde. Pelo mesmo motivo da dessincronização acima, a amostragem do botão compete por tempo de processamento com as demais tarefas assíncronas; em alguns instantes -- tipicamente quando uma escrita bloqueante nos mostradores está em andamento -- é necessário manter o botão pressionado por mais tempo que o nominal para que a janela de estabilidade de 30~[ms] do antirrepique seja efetivamente acumulada, já que ciclos de amostragem podem ser adiados enquanto o processador está ocupado.
 
@@ -206,7 +208,7 @@ Além da placa selecionada, outras placas de desenvolvimento poderiam ser utiliz
 \begin{itemize}
   \item Espressif ESP32-DevKitC V2, com módulo ESP32-WROOM-32 e cabeçalho (\textit{header}) de 38 pinos compatível;
   \item placas genéricas \enquote{NodeMCU-32S} (ESP-WROOM-32), amplamente disponíveis de diversos fabricantes, com layout de 38 pinos equivalente;
-  \item \enquote{DOIT ESP32 DevKit V1}, com módulo ESP32-WROOM-32 em cabeçalho de 30 pinos, desde que os GPIOs~26, 4, 16, 17 e 32 estejam expostos;
+  \item \enquote{DOIT ESP32 DevKit V1}, com módulo ESP32-WROOM-32 em cabeçalho de 30 pinos, desde que todos os GPIOs da Tabela~\ref{tab:pinagem} estejam expostos;
   \item Clones com módulo WROOM-32 de fabricantes como AZ-Delivery ou HiLetgo, que replicam o mapeamento de GPIOs do ESP32-WROOM-32.
 \end{itemize}
 
@@ -324,7 +326,7 @@ Essa configuração dispensa a implementação física de um resistor de \textit
 
 Os dois botões de controle de velocidade (GPIO~34 e GPIO~35, Tabela~\ref{tab:pinagem}) não podem usar essa mesma facilidade: são pinos exclusivamente de entrada e não dispõem de nenhum resistor interno de redução ou de elevação (\textit{pull-up}). Por isso, cada um desses dois botões utiliza um resistor externo de \textit{pull-down} de 10~[k$\Omega$], já incluído em \texttt{diagram.json}, reproduzindo o mesmo comportamento solto~=~LOW / pressionado~=~HIGH do botão principal.
 
-Não foi acrescentado filtro RC externo em nenhum dos três botões. O antirrepique (\textit{bouncing}) é realizado por programa, sem bloqueio: o nível é amostrado periodicamente e uma alteração somente é aceita quando permanece estável por aproximadamente 30~[ms]. Essa estratégia é suficiente para a aplicação e evita oscilações do LED verde e atualizações repetidas do OLED.
+Não foi acrescentado filtro RC externo em nenhum dos três botões. O antirrepique (\textit{bouncing}) é realizado por programa, sem bloqueio: o nível é amostrado periodicamente e uma alteração somente é aceita quando permanece estável por aproximadamente 30~[ms]. Essa estratégia é suficiente para a aplicação e evita oscilações do LED verde e linhas repetidas no console de registro.
 
 Essas duas medidas fazem sentido sobretudo para uma implementação física: um botão pulsador mecânico real produz múltiplas transições elétricas espúrias durante o acionamento, e é esse ruído que o antirrepique elimina. O simulador Wokwi, por outro lado, modela o botão como um interruptor ideal, sem esse ruído de contato. Na simulação, portanto, o antirrepique não é estritamente necessário e é mantido apenas como boa prática, de modo que o mesmo código já esteja correto caso o projeto seja migrado para um botão físico sem qualquer alteração de lógica.
 
@@ -335,14 +337,14 @@ Os três mostradores do sistema usam duas interfaces de comunicação diferentes
 
 Os dois OLEDs SSD1306 se comunicam por I\textsuperscript{2}C, cada um em seu próprio barramento de hardware independente (\texttt{machine.I2C(0)} e \texttt{machine.I2C(1)}), de modo que ambos podem ser endereçados ao mesmo tempo sem disputa de barramento. O primeiro usa GPIO~32 como relógio (SCL) e GPIO~16 como dados (SDA); o segundo usa GPIO~15 (SCL) e GPIO~22 (SDA). O endereço adotado para os dois é \texttt{0x3C}, com resolução de 128 por 64~[pixels] cada. A interface I\textsuperscript{2}C é um requisito fixo do projeto, declarado explicitamente no código, no diagrama e na documentação, e aplicado igualmente aos dois mostradores monocromáticos. Ela usa apenas dois sinais de comunicação por barramento e é adequada às atualizações periódicas, porém pouco frequentes (a cada 250~[ms]), dos dois gráficos de uso de CPU e RAM (Seção~\ref{sec:oled-graphs}).
 
-A tela TFT ILI9341, por sua vez, usa SPI genuíno de 4 fios -- relógio (SCK), dados de saída (MOSI), seleção de circuito (CS) e dado/comando (D/C), além de uma linha independente de reinicialização (RST) --, em GPIO~18, 23, 5, 21 e 19 respectivamente, com resolução de 240 por 320~[pixels] e cor de 16 bits (RGB565). Diferentemente dos dois OLEDs, a TFT funciona como um console de registro (\textit{log}) colorido (Seção~\ref{sec:tft-console}) que recebe uma nova linha de texto a cada evento relevante do sistema -- uma frequência de atualização bem maior e mais irregular que a dos dois gráficos de uso de CPU/RAM. SPI oferece maior taxa de transferência que I\textsuperscript{2}C à custa de mais sinais de controle, o que se justifica aqui pelo volume de dados que esse console efetivamente movimenta.
+A tela TFT ILI9341, por sua vez, usa SPI genuíno de 4 fios -- relógio (SCK), dados de saída (MOSI), seleção de circuito (CS) e dado/comando (D/C), além de uma linha independente de reinicialização (RST) --, em GPIO~18, 23, 5, 21 e 19 respectivamente, com resolução de 240 por 320~[pixels] e cor de 16 bits (RGB565). Diferentemente dos dois OLEDs, a TFT funciona como um console de registro (\textit{log}) colorido (Seção~\ref{sec:tft-console}) que recebe uma nova linha de texto a cada evento relevante do sistema -- uma cadência mais irregular que a dos dois gráficos de uso de CPU/RAM, com pixels de 16 bits em vez de 1 bit. SPI oferece maior taxa de transferência que I\textsuperscript{2}C à custa de mais sinais de controle, o que se justifica aqui pelo volume de dados que esse console efetivamente movimenta.
 
 \section{Desenvolvimento do programa \texttt{main.py}}
 
 \subsection{Estrutura geral}
 \label{sec:estrutura-geral}
 
-O arquivo \texttt{main.py} concentra a inicialização do hardware e a coordenação das tarefas.
+O arquivo \texttt{main.py} concentra a inicialização do hardware e a coordenação das tarefas. Os valores de configuração não são definidos nele: vêm de \texttt{lib/generated\_config.py}, conforme a Seção~\ref{sec:configuracao}.
 
 Uma organização representativa da aplicação é mostrada a seguir:
 
@@ -388,7 +390,14 @@ async def main():
 
 Este trecho é uma síntese da arquitetura; o código completo e executável está disponível no repositório.
 
-Onze dessas corrotinas -- as seis tarefas de LED, \texttt{scheduler\_idle\_task()}, as duas tarefas de mostrador e as duas dos botões de velocidade -- são despachadas com \texttt{asyncio.create\_task()} dentro de \texttt{main()} e passam a rodar de forma independente a partir desse ponto. O monitoramento do botão principal é tratado de forma diferente: \texttt{main()} termina com \texttt{await monitor\_button(initial\_button\_state)} em vez de mais um \texttt{create\_task()}. Como \texttt{monitor\_button()} roda em laço infinito e nunca retorna, \texttt{main()} nunca chega a terminar sua própria execução -- ela efetivamente passa a \emph{ser} o monitoramento do botão principal a partir dali, e não uma tarefa separada dele. Sob o escalonador cooperativo, isso não distingue esse fluxo dos demais em termos de comportamento observável: \texttt{main()} continua cedendo o controle nos mesmos pontos de espera que qualquer outra tarefa.
+Doze desses fluxos -- as seis tarefas de LED, \texttt{scheduler\_idle\_task()}, as duas tarefas de mostrador, \texttt{print\_status()} e as duas dos botões de velocidade -- são despachadas com \texttt{asyncio.create\_task()} dentro de \texttt{main()} e passam a rodar de forma independente a partir desse ponto. O monitoramento do botão principal é tratado de forma diferente: \texttt{main()} termina com \texttt{await monitor\_button(initial\_button\_state)} em vez de mais um \texttt{create\_task()}. Como \texttt{monitor\_button()} roda em laço infinito e nunca retorna, \texttt{main()} nunca chega a terminar sua própria execução -- ela efetivamente passa a \emph{ser} o monitoramento do botão principal a partir dali, e não uma tarefa separada dele. Sob o escalonador cooperativo, isso não distingue esse fluxo dos demais em termos de comportamento observável: \texttt{main()} continua cedendo o controle nos mesmos pontos de espera que qualquer outra tarefa.
+
+\subsection{Configuração centralizada}
+\label{sec:configuracao}
+
+Os dados do projeto têm uma única origem. O arquivo \texttt{config/hardware.json} define GPIOs, barramentos, resistores e identificadores do circuito; \texttt{config/runtime.json} define intervalos, antirrepique, limites de velocidade e cores do console. A partir deles, \texttt{tools/generate\_config.py} gera \texttt{lib/generated\_config.py}, que \texttt{main.py} importa, e \texttt{tools/generate\_docs.py} gera as tabelas técnicas da documentação em inglês, português e espanhol.
+
+Para mudar um pino ou um intervalo, portanto, edita-se o JSON correspondente e executam-se os geradores; os arquivos gerados não devem ser alterados à mão. O circuito \texttt{diagram.json} é mantido separadamente, e \texttt{tools/validate\_repository.py} confere se ele corresponde à configuração (Seção~\ref{sec:testes-automatizados}).
 
 \subsection{Assincronismo cooperativo}
 
@@ -409,19 +418,19 @@ O \texttt{asyncio} do MicroPython roda em um único núcleo, sem preempção\foo
 
 \begin{itemize}
   \item \textbf{Escritas nos mostradores bloqueiam o escalonador inteiro.} \texttt{show()}, \texttt{fill\_rect()} e \texttt{text()} (SSD1306 e ILI9341) são chamadas síncronas, sem nenhum ponto \texttt{await} interno: enquanto uma delas está em andamento, nenhuma outra tarefa -- LED piscante, botão ou outro mostrador -- pode ser retomada, por mais tempo que essa escrita leve. O \texttt{asyncio} evita que um \texttt{time.sleep()} explícito trave o programa indefinidamente, mas não transforma essas transferências I\textsuperscript{2}C/SPI em operações não bloqueantes.
-  \item \textbf{Os intervalos de 250~[ms] dos dois OLEDs são um piso, não um período exato.} \texttt{await asyncio.sleep\_ms(250)} garante apenas que pelo menos 250~[ms] se passem antes da retomada; se o restante do ciclo (leitura do sensor, desenho, escrita bloqueante) levar tempo adicional, a cadência real observada é maior que 250~[ms] e pode variar de amostra para amostra -- ver a medição explícita por \texttt{time.ticks\_us()} em \texttt{update\_cpu\_graph()} (Seção~\ref{sec:oled-graphs}).
+  \item \textbf{Os intervalos de 250~[ms] dos dois OLEDs são um piso, não um período exato.} \texttt{await asyncio.sleep\_ms(250)} garante apenas que pelo menos 250~[ms] se passem antes da retomada; se o restante do ciclo (leitura da métrica, desenho, escrita bloqueante) levar tempo adicional, a cadência real observada é maior que 250~[ms] e pode variar de amostra para amostra -- ver a medição explícita por \texttt{time.ticks\_us()} em \texttt{update\_cpu\_graph()} (Seção~\ref{sec:oled-graphs}).
   \item \textbf{Uma pressão de botão pode não ser amostrada.} O botão principal e os dois de velocidade são lidos a cada 5~[ms] (Seção~\ref{sec:antirrepique}), mas essa amostragem só ocorre quando a tarefa de monitoramento correspondente é retomada. Se uma escrita bloqueante em algum mostrador estiver em andamento durante uma pressão inteira -- início e fim do contato dentro dessa mesma janela --, nenhuma amostra intermediária existe para detectá-la, e a transição pode não ser registrada.
 \end{itemize}
 
-Essas limitações não invalidam a arquitetura: para os intervalos de LED (centenas de milissegundos a segundos) e para uma aplicação interativa, não crítica em tempo real, os atrasos introduzidos por uma única escrita de mostrador (tipicamente frações de milissegundo a poucos milissegundos) são pequenos e normalmente imperceptíveis. Eles são, porém, reais, mensuráveis e vistos diretamente nos LEDs laranja e amarelo (Seção~\ref{sec:idle-leds}) -- e são a causa raiz da dessincronização dos LEDs azuis e da eventual necessidade de segurar o botão por mais tempo, ambas já descritas nesta seção.
+Essas limitações não invalidam a arquitetura: para os intervalos de LED (de 125~[ms] a 4~[s]) e para uma aplicação interativa, não crítica em tempo real, os atrasos de uma escrita de mostrador são toleráveis. Eles não são, porém, desprezíveis. Cada atualização de um OLED transfere os 1024~bytes do quadro completo; a 400~[kHz] e com nove ciclos de relógio por byte, só essa transferência leva pelo menos 23~[ms], sem contar o desenho em Python. Esses atrasos são mensuráveis e vistos diretamente nos LEDs laranja e amarelo (Seção~\ref{sec:idle-leds}) -- e são a causa raiz da dessincronização dos LEDs azuis e da eventual necessidade de segurar o botão por mais tempo, ambas já descritas nesta seção.
 
 O assincronismo adotado é cooperativo. Portanto, as tarefas devem alcançar pontos de espera com frequência e evitar rotinas longas ou bloqueantes.
 
 \subsection{LEDs piscantes e controle de velocidade}
 
-O sistema controla seis LEDs piscantes independentes (Tabela~\ref{tab:pinagem}), todos fisicamente azuis no circuito atual. Em vez de uma corrotina escrita à mão para cada LED, \texttt{main.py} mantém uma única lista, \texttt{BLINKING\_LEDS}, com um par \texttt{[objeto Pin, intervalo em milissegundos]} por LED, e lança uma tarefa \texttt{blink\_led()} idêntica para cada par dessa lista, em um laço \texttt{for} (Listagem~\ref{lst:estrutura}). Cada par é uma lista mutável, não uma tupla, porque o intervalo é reescrito em tempo real pelos botões de velocidade enquanto a tarefa correspondente já está em execução: \texttt{blink\_led()} relê \texttt{entry[1]} a cada ciclo, em vez de capturá-lo uma única vez no início, permitindo que uma mudança de velocidade tenha efeito imediato sem reiniciar nenhuma tarefa.
+O sistema controla seis LEDs piscantes independentes (Tabela~\ref{tab:pinagem}), todos fisicamente azuis no circuito atual. Em vez de uma corrotina escrita à mão para cada LED, \texttt{main.py} mantém uma única lista, \texttt{BLINKING\_LEDS}, com um par \texttt{[objeto Pin, intervalo em milissegundos]} por LED, e lança uma tarefa \texttt{blink\_led()} idêntica para cada par dessa lista, em um laço \texttt{for} (Listagem~\ref{lst:estrutura}). Cada par é uma lista mutável, não uma tupla, porque o intervalo é reescrito em tempo real pelos botões de velocidade enquanto a tarefa correspondente já está em execução: \texttt{blink\_led()} relê \texttt{entry[1]} a cada ciclo, em vez de capturá-lo uma única vez no início, permitindo mudar a velocidade sem reiniciar nenhuma tarefa. O efeito, porém, não é imediato: cada LED só adota o novo intervalo depois de terminar a pausa em andamento, o que pode levar até 4~[s] no ritmo mais lento (Seção~\ref{sec:melhorias}).
 
-Os dois botões de controle de velocidade (GPIO~34 diminui, GPIO~35 aumenta -- Seção~\ref{sec:antirrepique}) alteram a velocidade dos seis LEDs de uma só vez: cada pressão desloca, em uma unidade, um fator de escala em potência de dois aplicado sobre o intervalo-base de 500~[ms] de cada LED, limitado a um intervalo mínimo de 125~[ms] e máximo de 4~[s]. A cada mudança, o novo intervalo é registrado no console da TFT em azul (Seção~\ref{sec:tft-console}).
+Os dois botões de controle de velocidade (GPIO~34 diminui o intervalo e acelera os LEDs; GPIO~35 aumenta o intervalo e os torna mais lentos -- Seção~\ref{sec:antirrepique}) alteram a velocidade dos seis LEDs de uma só vez: cada pressão desloca, em uma unidade, um fator de escala em potência de dois aplicado sobre o intervalo-base de 500~[ms] de cada LED, limitado a um intervalo mínimo de 125~[ms] e máximo de 4~[s]. A cada mudança, o novo intervalo é registrado no console da TFT em azul (Seção~\ref{sec:tft-console}).
 
 \subsection{Botão principal, LED verde e console de registro}
 
@@ -466,12 +475,14 @@ A ligação SPI da TFT neste projeto é somente de escrita: usa SCK, MOSI, CS e 
 
 A implementação de texto (\texttt{ili9341.py}, método \texttt{text()}) foi otimizada após um levantamento de desempenho: a versão original convertia cada glifo em pixels individuais por meio de \texttt{framebuf.FrameBuffer.pixel()}, chamada até cerca de 1920 vezes por linha de texto. A versão atual pré-calcula, uma única vez por combinação de cor de texto e cor de fundo, uma tabela de conversão de 256 entradas -- uma por valor de byte possível -- para os 16 bytes RGB565 correspondentes a essa fatia de 8 pixels do glifo, e reutiliza essa tabela a cada caractere renderizado, eliminando o laço pixel a pixel do caminho crítico. Do mesmo modo, \texttt{console\_log()} evita limpar a linha inteira do console a cada mensagem: apenas o trecho da linha além da largura real do texto é apagado (\texttt{fill\_rect()}), já que \texttt{text()} já pinta sua própria cor de fundo sob cada caractere que desenha.
 
-\section{Estratégia de verificação e testes isolados}
+\section{Estratégia de verificação e testes}
 \label{sec:testes}
 
-O desenvolvimento foi acompanhado por testes progressivos. A separação dos subsistemas permitiu distinguir erros de ligação, inicialização e lógica de aplicação.
+O desenvolvimento foi acompanhado por testes progressivos. A separação dos subsistemas permitiu distinguir erros de ligação, inicialização e lógica de aplicação. A verificação tem duas camadas complementares: diagnósticos manuais, que dependem de observar o simulador ou a placa, e testes automatizados, executados em um computador comum.
 
-Os treze itens a seguir descrevem \emph{scripts de diagnóstico do hardware atual} disponíveis no repositório (\texttt{tests/}) -- o que cada um verifica e como. A suíte cobre somente os seis LEDs azuis, o botão verde e seu LED, os dois botões azuis de intervalo, os LEDs laranja e amarelo e os três mostradores presentes em \texttt{diagram.json}. O autor informou que os treze scripts foram executados com sucesso no Wokwi web em 18 de agosto de 2026, com o comportamento esperado observado em cada caso; a mera existência de um script continuaria não sendo, por si só, evidência de aprovação. O \texttt{diagram.json} não fixa \texttt{attrs.env}, portanto a identificação exata do firmware MicroPython padrão selecionado pelo simulador web não ficou registrada.
+\subsection{Diagnósticos manuais e validação integrada}
+
+Os treze itens a seguir descrevem \emph{scripts de diagnóstico do hardware atual} disponíveis no repositório (\texttt{diagnostics/}) -- o que cada um verifica e como. A suíte cobre somente os seis LEDs azuis, o botão verde e seu LED, os dois botões azuis de intervalo, os LEDs laranja e amarelo e os três mostradores presentes em \texttt{diagram.json}. O autor informou que os treze scripts foram executados com sucesso no Wokwi web em 18 de agosto de 2026, com o comportamento esperado observado em cada caso; a mera existência de um script continuaria não sendo, por si só, evidência de aprovação. O \texttt{diagram.json} não fixa \texttt{attrs.env}, portanto a identificação exata do firmware MicroPython padrão selecionado pelo simulador web não ficou registrada.
 
 \begin{enumerate}
   \item \textbf{Primeiro LED azul, acionamento básico:} Liga e desliga explicitamente o primeiro LED azul (GPIO~26), confirmando pino, resistor, polaridade e retorno ao terra.
@@ -502,14 +513,21 @@ Os treze itens a seguir descrevem \emph{scripts de diagnóstico do hardware atua
 
 \end{enumerate}
 
-A sequência de testes reduz o espaço de busca de falhas: se um subsistema simples não funcionar, o problema pode ser tratado antes da integração com o restante da aplicação. A tabela dos treze testes e a recomendação de subconjunto mínimo (\textit{smoke test}) estão em \texttt{tests/README.md}.
+A sequência de testes reduz o espaço de busca de falhas: se um subsistema simples não funcionar, o problema pode ser tratado antes da integração com o restante da aplicação. A tabela dos treze diagnósticos e a recomendação de subconjunto mínimo estão em \texttt{diagnostics/README.md}.
 
-Além dos treze testes isolados, quatro procedimentos de validação integrada -- limites dos botões de intervalo, operação simultânea dos três mostradores, caminho de falha da TFT e uma execução prolongada -- estão definidos como TC-08 a TC-11 em \texttt{docs/EN/technical-specification.md} (§12) e como itens 14.5 a 14.8 em \texttt{docs/PT/technical-specification.md} (§14). O autor informou que os quatro foram executados e aprovados no Wokwi web em 18 de agosto de 2026, com os comportamentos previstos observados: limites de 125~[ms] e 4~[s], atualização simultânea dos mostradores, preservação do registro serial sem a TFT e defasagem gradual dos LEDs acompanhada da latência de botão documentada.
+Além dos treze diagnósticos isolados, quatro procedimentos de validação integrada -- limites dos botões de intervalo, operação simultânea dos três mostradores, caminho de falha da TFT e uma execução prolongada -- estão definidos como TC-08 a TC-11 em \texttt{docs/EN/technical-specification.md} (§12) e como itens 14.5 a 14.8 em \texttt{docs/PT/technical-specification.md} (§14). O autor informou que os quatro foram executados e aprovados no Wokwi web em 18 de agosto de 2026, com os comportamentos previstos observados: limites de 125~[ms] e 4~[s], atualização simultânea dos mostradores, preservação do registro serial sem a TFT e defasagem gradual dos LEDs acompanhada da latência de botão documentada.
+
+\subsection{Testes automatizados e validação do repositório}
+\label{sec:testes-automatizados}
+
+A pasta \texttt{tests/} contém doze testes automatizados, executados com o \texttt{unittest} do Python. Eles verificam a geração da configuração, a correspondência entre os documentos nos três idiomas e regras estáticas do código, como a ausência de \texttt{time.sleep()} em \texttt{main.py}. O programa \texttt{tools/validate\_repository.py} complementa esses testes: compara a configuração com o código, a documentação e as ligações de \texttt{diagram.json}.
+
+As mesmas verificações podem ser executadas no GitHub Actions, por acionamento manual. Em 27 de dezembro de 2026, os doze testes foram aprovados e a validação terminou sem erros nem avisos. Esse resultado não substitui os diagnósticos manuais: nenhum desses testes executa o MicroPython, o Wokwi ou os periféricos.
 
 \section{Circuito simulado}
 \label{sec:circuito}
 
-A Figura~\ref{fig:circuito} apresenta o estado atual do circuito no Wokwi. Com o número maior de componentes e sinais, as cores dos condutores no diagrama deixaram de seguir uma convenção única por função; a pinagem completa e atual de todo o projeto está na Tabela~\ref{tab:pinagem} (Seção~\ref{sec:requisitos}).
+A Figura~\ref{fig:circuito} apresenta o circuito no Wokwi. A captura é anterior a esta revisão: as ligações são as atuais, mas o console da TFT ainda mostra a numeração antiga dos mostradores (OLED1 para CPU e OLED2 para RAM), hoje OLED0 e OLED1. Com o número maior de componentes e sinais, as cores dos condutores no diagrama deixaram de seguir uma convenção única por função; a pinagem completa e atual de todo o projeto está na Tabela~\ref{tab:pinagem} (Seção~\ref{sec:requisitos}).
 
 \begin{figure}[htbp]
   \centering
@@ -522,11 +540,26 @@ A Figura~\ref{fig:circuito} apresenta o estado atual do circuito no Wokwi. Com o
   \label{fig:circuito}
 \end{figure}
 
+\section{Melhorias planejadas}
+\label{sec:melhorias}
+
+Quatro melhorias do programa estão planejadas, ainda não implementadas nesta revisão. Os detalhes e os critérios de conclusão de cada uma estão na pasta \texttt{roadmap/} do repositório.
+
+\begin{enumerate}
+  \item \textbf{Resposta imediata dos botões de velocidade:} fazer cada LED adotar o novo intervalo sem esperar o fim da pausa em andamento, preservando as seis tarefas independentes.
+
+  \item \textbf{Recuperação de falhas dos OLEDs:} hoje, um erro de comunicação I\textsuperscript{2}C durante a execução encerra a tarefa do gráfico afetado até o programa ser reiniciado. A melhoria prevê registrar a falha e tentar reativar o mostrador periodicamente.
+
+  \item \textbf{Desenho mais leve dos gráficos:} deslocar a imagem e desenhar apenas a coluna nova, em vez de redesenhar todo o histórico. O ganho será medido antes, pois a transferência do quadro completo continua necessária e a carga dos mostradores faz parte do que o gráfico de CPU exibe.
+
+  \item \textbf{Rolagem real no console da TFT:} manter a mensagem mais recente na parte inferior da tela, usando a rolagem vertical do controlador ILI9341, se o Wokwi a simular.
+\end{enumerate}
+
 \section{Conclusão}
 
 O projeto atende aos requisitos definidos por meio de uma implementação modular e reproduzível. A escolha da ESP32-DevKitC V4 reduz ambiguidades de pinagem, enquanto o uso explícito de cada GPIO (Tabela~\ref{tab:pinagem}) preserva a correspondência entre código, documentação e circuito. As duas interfaces de comunicação adotadas -- I\textsuperscript{2}C para os dois OLEDs e SPI de 4 fios para a TFT -- atendem adequadamente à natureza distinta do tráfego de cada mostrador, conforme discutido na Seção~\ref{sec:mostrador-interface}.
 
-A arquitetura assíncrona permite a concorrência de treze fluxos independentes (Seção~\ref{sec:estrutura-geral}) sob um único escalonador cooperativo. O antirrepique compartilhado elimina a necessidade de filtro externo nesta aplicação e em suas três variantes de botão, e as otimizações aplicadas ao console de registro da TFT -- tabela de conversão de cor pré-calculada, limpeza apenas do trecho residual de cada linha -- mantêm o tempo de escrita bloqueante baixo o suficiente para não dominar o próprio gráfico de uso de CPU que ele ajuda a alimentar. Por fim, os treze testes isolados e os quatro procedimentos integrados da Seção~\ref{sec:testes} foram executados com sucesso no Wokwi em 18 de agosto de 2026.
+A arquitetura assíncrona permite a concorrência de treze fluxos independentes (Seção~\ref{sec:estrutura-geral}) sob um único escalonador cooperativo. O antirrepique compartilhado elimina a necessidade de filtro externo nesta aplicação e em suas três variantes de botão, e as otimizações aplicadas ao console de registro da TFT -- tabela de conversão de cor pré-calculada, limpeza apenas do trecho residual de cada linha -- reduzem o tempo de escrita bloqueante, que também entra no gráfico de uso de CPU. Os treze diagnósticos isolados e os quatro procedimentos integrados da Seção~\ref{sec:testes} foram executados com sucesso no Wokwi em 18 de agosto de 2026, e os testes automatizados foram aprovados em 27 de dezembro de 2026.
 
 A entrega é complementada por dois meios de acesso: a simulação pública no Wokwi e o repositório versionado no GitHub. Em conjunto, eles possibilitam executar, inspecionar, reproduzir e evoluir o projeto.
 
