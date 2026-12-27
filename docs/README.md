@@ -157,7 +157,7 @@ The repository now has two complementary verification layers:
 - `diagnostics/` — manual Wokwi/physical-hardware checks requiring observed
   peripheral behavior.
 
-GitHub Actions runs the automated suite on every validated change. Passing
+GitHub Actions runs the automated suite when its workflow is started manually. Passing
 host-side tests remains intentionally weaker than proving MicroPython/Wokwi or
 physical-hardware behavior.
 

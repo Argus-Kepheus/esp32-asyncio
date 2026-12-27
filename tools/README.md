@@ -130,7 +130,7 @@ existing Wokwi/mpremote deployment shape without a demonstrated benefit.
 
 Wave 7 adds `.github/workflows/repository-validation.yml`.
 
-On pushes to `main`, pull requests, and manual dispatch, GitHub Actions runs:
+When started manually (`workflow_dispatch`), GitHub Actions runs:
 
 ```text
 python tools/generate_config.py --check
