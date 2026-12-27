@@ -1,6 +1,6 @@
 <!-- doc-id: technical-specification -->
 <!-- language: PT -->
-<!-- content-revision: 7 -->
+<!-- content-revision: 8 -->
 
 # Especificação técnica — esp32-asyncio
 
@@ -127,9 +127,9 @@ GPIO17 podem estar reservados à PSRAM.
 
 ### RF-03 — Botões de velocidade
 
-- Identificadores no Wokwi: `decrease-speed-button`,
-  `increase-speed-button`;
-- variáveis em Python: `decrease_speed_button`, `increase_speed_button`;
+- Identificadores no Wokwi: `decrease-interval-button`,
+  `increase-interval-button`;
+- variáveis em Python: `decrease_interval_button`, `increase_interval_button`;
 - GPIOs e configuração de pull são canônicos em `config/hardware.json` e
   exibidos em `hardware-reference.md`, §3;
 - cada pressão escala o intervalo de todos os LEDs piscantes pelo passo de

@@ -46,7 +46,7 @@
         "PT": "docs/PT/component-specifications.md",
         "ES": "docs/ES/component-specifications.md"
       },
-      "content_revision": 4,
+      "content_revision": 5,
       "required_sections": [
         "microcontroller-board",
         "displays",
@@ -81,7 +81,7 @@
         "PT": "docs/PT/technical-specification.md",
         "ES": "docs/ES/technical-specification.md"
       },
-      "content_revision": 7,
+      "content_revision": 8,
       "required_sections": [
         "document-control",
         "objective",

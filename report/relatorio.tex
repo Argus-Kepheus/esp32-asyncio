@@ -233,8 +233,8 @@ Em todos os casos, é necessário confirmar que os GPIOs~16 e 17 não estão res
     LED verde (indicador do botão) & 4 & J3-13 & \texttt{green\_led} / \texttt{GREEN\_LED\_PIN} \\
     \midrule
     \multicolumn{4}{@{}l}{\textit{Botões de controle de velocidade}} \\
-    Botão -- diminuir intervalo & 34 & J2-5 & \texttt{decrease\_speed\_button} \\
-    Botão -- aumentar intervalo & 35 & J2-6 & \texttt{increase\_speed\_button} \\
+    Botão -- diminuir intervalo & 34 & J2-5 & \texttt{decrease\_interval\_button} \\
+    Botão -- aumentar intervalo & 35 & J2-6 & \texttt{increase\_interval\_button} \\
     \midrule
     \multicolumn{4}{@{}l}{\textit{LEDs indicadores de estado do sistema}} \\
     LED laranja -- barramento ocioso$^{4}$ & 13 & J2-15 & \texttt{bus\_idle\_led} \\
@@ -378,10 +378,10 @@ async def main():
     asyncio.create_task(update_ram_graph())
     asyncio.create_task(print_status())
     asyncio.create_task(
-        monitor_step_button(decrease_speed_button, lambda: apply_blink_speed_step(-1))
+        monitor_step_button(decrease_interval_button, lambda: apply_blink_speed_step(-1))
     )
     asyncio.create_task(
-        monitor_step_button(increase_speed_button, lambda: apply_blink_speed_step(+1))
+        monitor_step_button(increase_interval_button, lambda: apply_blink_speed_step(+1))
     )
     await monitor_button(initial_button_state)
 \end{lstlisting}

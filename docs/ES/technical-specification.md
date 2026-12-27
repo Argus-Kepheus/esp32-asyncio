@@ -1,6 +1,6 @@
 <!-- doc-id: technical-specification -->
 <!-- language: ES -->
-<!-- content-revision: 7 -->
+<!-- content-revision: 8 -->
 
 # Especificación técnica — esp32-asyncio
 
@@ -95,7 +95,7 @@ GPIO→conector en [`hardware-reference.md`](hardware-reference.md).
 
 ### FR-03 — Pulsadores de velocidad
 
-- IDs `decrease-speed-button` e `increase-speed-button`.
+- IDs `decrease-interval-button` e `increase-interval-button`.
 - GPIO y pull son canónicos en `config/hardware.json`.
 - Cada pulsación modifica el intervalo de todos los LED mediante el paso
   exponencial configurado y respeta los límites de `config/runtime.json`.

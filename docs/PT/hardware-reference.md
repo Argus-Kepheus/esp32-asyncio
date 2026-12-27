@@ -88,8 +88,8 @@ terminal físico.
 | Saída do LED piscante 6 | `blue-led-6` | `blue_led_6` / `BLUE_LED_6_PIN` | GPIO12 | J2-13 |
 | Saída do LED verde | `green-led` | `green_led` / `GREEN_LED_PIN` | GPIO4 | J3-13 |
 | Entrada do botão principal | `push-button` | `push_button` / `BUTTON_PIN` | GPIO17 | J3-11 |
-| Botão de diminuir intervalo | `decrease-speed-button` | `decrease_speed_button` / `DECREASE_SPEED_BUTTON_PIN` | GPIO34 | J2-5 |
-| Botão de aumentar intervalo | `increase-speed-button` | `increase_speed_button` / `INCREASE_SPEED_BUTTON_PIN` | GPIO35 | J2-6 |
+| Botão de diminuir intervalo | `decrease-interval-button` | `decrease_interval_button` / `DECREASE_INTERVAL_BUTTON_PIN` | GPIO34 | J2-5 |
+| Botão de aumentar intervalo | `increase-interval-button` | `increase_interval_button` / `INCREASE_INTERVAL_BUTTON_PIN` | GPIO35 | J2-6 |
 | LED de barramento ocioso (laranja) | `bus-idle-led` | `bus_idle_led` / `BUS_IDLE_LED_PIN` | GPIO13 | J2-15 |
 | LED de escalonador ocioso (amarelo) | `scheduler-idle-led` | `scheduler_idle_led` / `SCHEDULER_IDLE_LED_PIN` | GPIO2 | J3-15 |
 | Relógio I2C do OLED0 de CPU | `oled0-display` | `oled0_display` / `OLED0_SCL_PIN` | GPIO32 | J2-7 |

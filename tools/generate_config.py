@@ -50,11 +50,11 @@ def build_constants(hardware: dict, runtime: dict) -> list[tuple[str, object]]:
             ("GREEN_LED_PIN", components["green_led"]["gpio"]),
             ("BUTTON_PIN", components["buttons"]["main"]["gpio"]),
             (
-                "DECREASE_SPEED_BUTTON_PIN",
+                "DECREASE_INTERVAL_BUTTON_PIN",
                 components["buttons"]["decrease_interval"]["gpio"],
             ),
             (
-                "INCREASE_SPEED_BUTTON_PIN",
+                "INCREASE_INTERVAL_BUTTON_PIN",
                 components["buttons"]["increase_interval"]["gpio"],
             ),
             ("BUS_IDLE_LED_PIN", components["status_leds"]["bus_idle"]["gpio"]),

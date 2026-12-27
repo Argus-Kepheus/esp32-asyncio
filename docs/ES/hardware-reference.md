@@ -64,8 +64,8 @@ ESP32**, no la posición secuencial del pin físico.
 | Salida del LED intermitente 6 | `blue-led-6` | `blue_led_6` / `BLUE_LED_6_PIN` | GPIO12 | J2-13 |
 | Salida del LED verde | `green-led` | `green_led` / `GREEN_LED_PIN` | GPIO4 | J3-13 |
 | Entrada del pulsador principal | `push-button` | `push_button` / `BUTTON_PIN` | GPIO17 | J3-11 |
-| Pulsador para disminuir velocidad | `decrease-speed-button` | `decrease_speed_button` / `DECREASE_SPEED_BUTTON_PIN` | GPIO34 | J2-5 |
-| Pulsador para aumentar velocidad | `increase-speed-button` | `increase_speed_button` / `INCREASE_SPEED_BUTTON_PIN` | GPIO35 | J2-6 |
+| Pulsador para disminuir intervalo | `decrease-interval-button` | `decrease_interval_button` / `DECREASE_INTERVAL_BUTTON_PIN` | GPIO34 | J2-5 |
+| Pulsador para aumentar intervalo | `increase-interval-button` | `increase_interval_button` / `INCREASE_INTERVAL_BUTTON_PIN` | GPIO35 | J2-6 |
 | LED de bus inactivo (naranja) | `bus-idle-led` | `bus_idle_led` / `BUS_IDLE_LED_PIN` | GPIO13 | J2-15 |
 | LED de actividad del planificador (amarillo) | `scheduler-idle-led` | `scheduler_idle_led` / `SCHEDULER_IDLE_LED_PIN` | GPIO2 | J3-15 |
 | Reloj I2C de OLED0 de CPU | `oled0-display` | `oled0_display` / `OLED0_SCL_PIN` | GPIO32 | J2-7 |

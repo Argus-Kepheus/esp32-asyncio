@@ -25,7 +25,7 @@ consola de eventos, todo simulado en Wokwi.
 | Seis LED intermitentes (+ 220 Ω) | `blue-led-1` … `blue-led-6` | GPIO 26, 14, 27, 25, 33, 12 |
 | LED verde (+ 220 Ω) | `green-led` | GPIO 4 |
 | Pulsador principal | `push-button` | GPIO 17 |
-| Dos pulsadores de velocidad (+ pull-down externo de 10000 Ω cada uno) | `decrease-speed-button`, `increase-speed-button` | GPIO 34, 35 |
+| Dos pulsadores de velocidad (+ pull-down externo de 10000 Ω cada uno) | `decrease-interval-button`, `increase-interval-button` | GPIO 34, 35 |
 | Dos LED indicadores de estado (+ 220 Ω cada uno) | `bus-idle-led`, `scheduler-idle-led` | GPIO 13, 2 |
 | OLED0 de CPU, SSD1306 128×64, I2C(0) @ 0x3C | `oled0-display` | SCL = GPIO 32, SDA = GPIO 16 |
 | OLED1 de RAM, SSD1306 128×64, I2C(1) @ 0x3C | `oled1-display` | SCL = GPIO 15, SDA = GPIO 22 |

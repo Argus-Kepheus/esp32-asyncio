@@ -1,6 +1,6 @@
 <!-- doc-id: component-specifications -->
 <!-- language: ES -->
-<!-- content-revision: 4 -->
+<!-- content-revision: 5 -->
 
 # Especificaciones de componentes — esp32-asyncio
 
@@ -104,7 +104,7 @@ Hay nueve LED. Los seis LED intermitentes son físicamente azules en
 | Campo | Pulsador principal | Pulsadores de velocidad (×2) |
 |---|---|---|
 | Identificador de Wokwi | `wokwi-pushbutton` | `wokwi-pushbutton` |
-| id en `diagram.json` | `push-button` | `decrease-speed-button`, `increase-speed-button` |
+| id en `diagram.json` | `push-button` | `decrease-interval-button`, `increase-interval-button` |
 | Tipo | normalmente abierto, momentáneo, cuatro terminales | igual |
 | Nombres válidos de pines | `1.l`, `1.r`, `2.l`, `2.r` | igual |
 | Tecla de simulación | espacio | `a` (disminuir), `s` (aumentar) |

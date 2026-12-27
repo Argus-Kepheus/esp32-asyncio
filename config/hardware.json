@@ -206,7 +206,7 @@
         "wokwi_key": "space"
       },
       "decrease_interval": {
-        "id": "decrease-speed-button",
+        "id": "decrease-interval-button",
         "wokwi_type": "wokwi-pushbutton",
         "gpio": 34,
         "header": "J2-5",
@@ -215,15 +215,14 @@
         "pull": {
           "type": "external",
           "direction": "down",
-          "resistor_id": "increase-speed-button-pulldown",
-          "resistance_ohm": 10000,
-          "naming_note": "The current diagram.json uses the opposite semantic resistor ID on this signal; electrical value/connectivity are correct."
+          "resistor_id": "decrease-interval-button-pulldown",
+          "resistance_ohm": 10000
         },
         "supply_rail": "3V3",
         "wokwi_key": "a"
       },
       "increase_interval": {
-        "id": "increase-speed-button",
+        "id": "increase-interval-button",
         "wokwi_type": "wokwi-pushbutton",
         "gpio": 35,
         "header": "J2-6",
@@ -232,9 +231,8 @@
         "pull": {
           "type": "external",
           "direction": "down",
-          "resistor_id": "decrease-speed-button-pulldown",
-          "resistance_ohm": 10000,
-          "naming_note": "The current diagram.json uses the opposite semantic resistor ID on this signal; electrical value/connectivity are correct."
+          "resistor_id": "increase-interval-button-pulldown",
+          "resistance_ohm": 10000
         },
         "supply_rail": "3V3",
         "wokwi_key": "s"
@@ -306,8 +304,8 @@
           "oled0-display",
           "oled1-display",
           "push-button",
-          "decrease-speed-button",
-          "increase-speed-button"
+          "decrease-interval-button",
+          "increase-interval-button"
         ]
       },
       "5V": {

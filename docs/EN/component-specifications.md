@@ -1,6 +1,6 @@
 <!-- doc-id: component-specifications -->
 <!-- language: EN -->
-<!-- content-revision: 4 -->
+<!-- content-revision: 5 -->
 
 # Component Specifications — esp32-asyncio
 
@@ -98,7 +98,7 @@ the circuit and Python source.
 | Field | Main button | Speed buttons (×2) |
 |---|---|---|
 | Wokwi part identifier | `wokwi-pushbutton` | `wokwi-pushbutton` |
-| `diagram.json` part id | `push-button` | `decrease-speed-button`, `increase-speed-button` |
+| `diagram.json` part id | `push-button` | `decrease-interval-button`, `increase-interval-button` |
 | Type | Normally-open, momentary, 4-leg (two electrically-common pairs) | Same |
 | Valid `diagram.json` pin names | `1.l`, `1.r` (one node), `2.l`, `2.r` (other node) | Same |
 | Simulation key binding | `" "` (space bar) | `"a"` (decrease), `"s"` (increase) |

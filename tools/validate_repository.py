@@ -275,8 +275,8 @@ def check_main_sync(hardware: dict, runtime: dict) -> None:
         "BASE_BLINK_INTERVALS_MS",
         "GREEN_LED_PIN",
         "BUTTON_PIN",
-        "DECREASE_SPEED_BUTTON_PIN",
-        "INCREASE_SPEED_BUTTON_PIN",
+        "DECREASE_INTERVAL_BUTTON_PIN",
+        "INCREASE_INTERVAL_BUTTON_PIN",
         "BUS_IDLE_LED_PIN",
         "SCHEDULER_IDLE_LED_PIN",
         "OLED0_I2C_BUS_ID",
@@ -342,9 +342,9 @@ def check_main_sync(hardware: dict, runtime: dict) -> None:
         "main button pull-down":
             r"push_button\s*=\s*Pin\(BUTTON_PIN,\s*Pin\.IN,\s*Pin\.PULL_DOWN\)",
         "decrease button input":
-            r"decrease_speed_button\s*=\s*Pin\(DECREASE_SPEED_BUTTON_PIN,\s*Pin\.IN\)",
+            r"decrease_interval_button\s*=\s*Pin\(DECREASE_INTERVAL_BUTTON_PIN,\s*Pin\.IN\)",
         "increase button input":
-            r"increase_speed_button\s*=\s*Pin\(INCREASE_SPEED_BUTTON_PIN,\s*Pin\.IN\)",
+            r"increase_interval_button\s*=\s*Pin\(INCREASE_INTERVAL_BUTTON_PIN,\s*Pin\.IN\)",
     }
     for label, pattern in required_fragments.items():
         if not re.search(pattern, text, re.DOTALL):
@@ -457,11 +457,6 @@ def check_diagram_sync(hardware: dict) -> None:
             if actual_r != pull["resistance_ohm"]:
                 fail(
                     f"diagram.json pull-down value drift for {pull['resistor_id']}"
-                )
-            if "naming_note" in pull:
-                warn(
-                    f"{button['id']}: pull-down component ID is historically "
-                    "cross-named in diagram.json; connectivity is validated."
                 )
 
     for display in (

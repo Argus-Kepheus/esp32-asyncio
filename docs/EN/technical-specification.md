@@ -1,6 +1,6 @@
 <!-- doc-id: technical-specification -->
 <!-- language: EN -->
-<!-- content-revision: 7 -->
+<!-- content-revision: 8 -->
 
 # Technical Specification — esp32-asyncio
 
@@ -111,8 +111,8 @@ checklist are kept in
 
 ### FR-03 — Speed buttons
 
-- Component IDs: `decrease-speed-button`, `increase-speed-button`; Python
-  variables: `decrease_speed_button`, `increase_speed_button`.
+- Component IDs: `decrease-interval-button`, `increase-interval-button`; Python
+  variables: `decrease_interval_button`, `increase_interval_button`.
 - Their canonical GPIO/pull configuration is defined in
   `config/hardware.json` and shown in `hardware-reference.md`, §3.
 - Each press scales every blinking LED's interval by the configured
@@ -438,9 +438,9 @@ for a pinned `env` value first.
 
 ### TC-08 — Speed-button interval limits (clamping)
 
-**Action:** press the decrease-speed button repeatedly past the point where
+**Action:** press the decrease-interval button repeatedly past the point where
 the blinking LEDs' interval should stop shrinking; then do the same with the
-increase-speed button in the other direction.
+increase-interval button in the other direction.
 **Expected:** the interval stops changing at the configured
 `BLINK_SPEED_STEP_MIN` / `BLINK_SPEED_STEP_MAX` limits from
 `config/runtime.json`; further presses in the same direction have no

@@ -62,9 +62,9 @@ from lib.generated_config import (
     CONSOLE_WHITE,
     CONSOLE_YELLOW,
     CPU_GRAPH_SAMPLE_INTERVAL_MS,
-    DECREASE_SPEED_BUTTON_PIN,
+    DECREASE_INTERVAL_BUTTON_PIN,
     GREEN_LED_PIN,
-    INCREASE_SPEED_BUTTON_PIN,
+    INCREASE_INTERVAL_BUTTON_PIN,
     OLED0_I2C_BUS_ID,
     OLED0_SCL_PIN,
     OLED0_SDA_PIN,
@@ -138,8 +138,8 @@ push_button = Pin(BUTTON_PIN, Pin.IN, Pin.PULL_DOWN)
 # The two speed-button inputs use the external pull-downs defined in the
 # canonical hardware configuration and diagram.json, giving the same
 # released=LOW/pressed=HIGH behavior as the main button.
-decrease_speed_button = Pin(DECREASE_SPEED_BUTTON_PIN, Pin.IN)
-increase_speed_button = Pin(INCREASE_SPEED_BUTTON_PIN, Pin.IN)
+decrease_interval_button = Pin(DECREASE_INTERVAL_BUTTON_PIN, Pin.IN)
+increase_interval_button = Pin(INCREASE_INTERVAL_BUTTON_PIN, Pin.IN)
 
 # On by default; _bus_busy_begin()/_bus_busy_end() turn it off only for the
 # few milliseconds an I2C/SSD1306 or SPI/ILI9341 write is actually in
@@ -490,7 +490,7 @@ async def update_cpu_graph():
         draw_usage_graph(oled0_display, cpu_usage_history, cpu_percent, "CPU")
 
         if should_log():
-            console_log("OLED1 (CPU graph) refreshed", CONSOLE_ORANGE)
+            console_log("OLED0 (CPU graph) refreshed", CONSOLE_ORANGE)
             console_log("CPU usage: {}%".format(cpu_percent), CONSOLE_RED)
 
         await asyncio.sleep_ms(CPU_GRAPH_SAMPLE_INTERVAL_MS)
@@ -556,10 +556,10 @@ async def main():
     asyncio.create_task(update_ram_graph())
     asyncio.create_task(print_status())
     asyncio.create_task(
-        monitor_step_button(decrease_speed_button, lambda: apply_blink_speed_step(-1))
+        monitor_step_button(decrease_interval_button, lambda: apply_blink_speed_step(-1))
     )
     asyncio.create_task(
-        monitor_step_button(increase_speed_button, lambda: apply_blink_speed_step(+1))
+        monitor_step_button(increase_interval_button, lambda: apply_blink_speed_step(+1))
     )
     await monitor_button(initial_button_state)
 

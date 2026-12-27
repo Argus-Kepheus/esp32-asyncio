@@ -72,8 +72,8 @@ signal named GPIO25, not the 25th physical pin.
 | Blinking LED 6 output | `blue-led-6` | `blue_led_6` / `BLUE_LED_6_PIN` | GPIO12 | J2-13 |
 | Green LED output | `green-led` | `green_led` / `GREEN_LED_PIN` | GPIO4 | J3-13 |
 | Push-button input | `push-button` | `push_button` / `BUTTON_PIN` | GPIO17 | J3-11 |
-| Decrease-speed button | `decrease-speed-button` | `decrease_speed_button` / `DECREASE_SPEED_BUTTON_PIN` | GPIO34 | J2-5 |
-| Increase-speed button | `increase-speed-button` | `increase_speed_button` / `INCREASE_SPEED_BUTTON_PIN` | GPIO35 | J2-6 |
+| Decrease-interval button | `decrease-interval-button` | `decrease_interval_button` / `DECREASE_INTERVAL_BUTTON_PIN` | GPIO34 | J2-5 |
+| Increase-interval button | `increase-interval-button` | `increase_interval_button` / `INCREASE_INTERVAL_BUTTON_PIN` | GPIO35 | J2-6 |
 | Bus-idle LED (orange) | `bus-idle-led` | `bus_idle_led` / `BUS_IDLE_LED_PIN` | GPIO13 | J2-15 |
 | Scheduler-idle LED (yellow) | `scheduler-idle-led` | `scheduler_idle_led` / `SCHEDULER_IDLE_LED_PIN` | GPIO2 | J3-15 |
 | CPU OLED0, I2C clock | `oled0-display` | `oled0_display` / `OLED0_SCL_PIN` | GPIO32 | J2-7 |

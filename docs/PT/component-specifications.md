@@ -1,6 +1,6 @@
 <!-- doc-id: component-specifications -->
 <!-- language: PT -->
-<!-- content-revision: 4 -->
+<!-- content-revision: 5 -->
 
 # Especificações dos componentes — esp32-asyncio
 
@@ -99,7 +99,7 @@ de 1 a 6 no circuito e no código Python.
 | Campo | Botão principal | Botões de velocidade (×2) |
 |---|---|---|
 | Identificador no Wokwi | `wokwi-pushbutton` | `wokwi-pushbutton` |
-| Identificador em `diagram.json` | `push-button` | `decrease-speed-button`, `increase-speed-button` |
+| Identificador em `diagram.json` | `push-button` | `decrease-interval-button`, `increase-interval-button` |
 | Tipo | Normalmente aberto, momentâneo, quatro terminais em dois pares eletricamente comuns | Igual |
 | Nomes válidos dos terminais em `diagram.json` | `1.l`, `1.r` (um nó), `2.l`, `2.r` (outro nó) | Igual |
 | Tecla de acionamento na simulação | `" "` (barra de espaço) | `"a"` (diminuir), `"s"` (aumentar) |
